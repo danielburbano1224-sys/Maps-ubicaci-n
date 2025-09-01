@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Compartir Ubicación</title>
+</head>
+<body>
+  <h2>Compartiendo ubicación...</h2>
+  <script>
+    if (navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(function(position) {
+        let lat = position.coords.latitude;
+        let lon = position.coords.longitude;
+        
+        // Enlace directo que abre la app de Mapas (Google Maps o la predeterminada)
+        let url = "geo:" + lat + "," + lon + "?q=" + lat + "," + lon;
+
+        // Redirigir automáticamente
+        window.location.href = url;
+
+      }, function(error) {
+        alert("No se pudo obtener la ubicación: " + error.message);
+      });
+    } else {
+      alert("Tu navegador no soporta geolocalización.");
+    }
+  </script>
+</body>
+</html>
