@@ -1,0 +1,25 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Compartir Ubicación</title>
+</head>
+<body>
+  <h2>Compartiendo ubicación...</h2>
+  <script>
+    if (navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(function(position) {
+        const lat = position.coords.latitude;
+        const lon = position.coords.longitude;
+        const url = "geo:" + lat + "," + lon + "?q=" + lat + "," + lon;
+        window.location.href = url;
+      }, function(error) {
+        alert("No se pudo obtener la ubicación: " + error.message);
+      });
+    } else {
+      alert("Tu navegador no soporta geolocalización.");
+    }
+  </script>
+</body>
+</html>
